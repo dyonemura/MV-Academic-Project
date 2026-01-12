@@ -1,20 +1,38 @@
-This is your group repo for your final project for COGS108.
+# The Influence of Macroeconomic Indicators on Money Velocity (Group 112, FA23)
 
-This repository is private, and is only visible to the course instructors and your group mates; it is not visible to anyone else.
+Project notebook: [FinalProject_Group112_FA23.ipynb](https://github.com/dyonemura/MV-Academic-Project/blob/master/FinalProject_Group112_FA23.ipynb)
 
-Template notebooks for each component are provided. Only work on the notebook prior to its due date. After each submission is due, move onto the next notebook (For example, after the proposal is due, start working in the Data Checkpoint notebook). 
+Short Description
+- Objective: Quantify which macroeconomic indicators (interest rate, corporate profits, S&P 500 change, Economic Policy Uncertainty, Gini coefficient, party control) most influence M2 money velocity in the U.S. (2000–2020).
+- Approach: EDA, time-series cleaning and alignment, block bootstrap to handle autocorrelation, and heteroskedasticity-robust OLS regression.
 
-This repository will be frozen on the final project due date. No further changes can be made after that time.
+Key findings (summary)
+- Economic Policy Uncertainty (EPU) is the strongest statistically significant predictor of lower money velocity.
+- Change in S&P 500, change in interest rate, and US Gini coefficient also show significant associations.
+- Unemployment rate was dropped because it did not show a suitable linear relationship with M2V.
 
-Your project proposal and final project will be graded based solely on the corresponding project notebooks in this repository.
+Important Functions and Objects
+- [`block_bootstrap`] - Custom function used for block resampling of time-series data to prevent autocorrelation.
+- [`finance_df_updated_final`] - Final processed dataset used for modeling and visualization.
 
-Template Jupyter notebooks have been included, with your group number replacing the XXX in the following file names. For each due date, make sure you have a notebook present in this repository by each due date with the following name (where XXX is replaced by your group number):
+How to reproduce
+1. Requirements
+   - Python 3.8+
+   - Packages: pandas, numpy, seaborn, matplotlib, scikit-learn, statsmodels, scipy
+2. Place the notebook and the CSV data files used by the notebook (e.g., `M2V.csv`, `FEDFUNDS.csv`, `unemployment_rate.csv`, `corporate_profits_after_tax.csv`, `US_Policy_Uncertainty_Data.csv`, `S&P500.csv`, `gini_coefficient.csv`, `1-20.csv`) in the same working directory as the notebook.
+3. Open and run the notebook: open [FinalProject_Group112_FA23.ipynb](c:\Users\dyone\Downloads\FinalProject_Group112_FA23.ipynb) in Jupyter or VS Code and run cells top-to-bottom.
 
-- `ProjectProposal_groupXXX.ipynb`
-- `DataCheckpoint_groupXXX.ipynb`
-- `EDACheckpoint_groupXXX.ipynb`
-- `FinalProject_groupXXX.ipynb`
+Reproducible commands (example)
+```bash
+# Create a virtual environment (optional)
+python -m venv venv
 
-This is *your* repo. You are free to manage the repo as you see fit, edit this README, add data files, add scripts, etc. So long as there are the four files above on due dates with the required information, the rest is up to you all. 
+# Activate the environment
+# macOS / Linux
+source venv/bin/activate
 
-Also, you are free and encouraged to share this project after the course and to add it to your portfolio. Just be sure to fork it to your GitHub at the end of the quarter!
+# Windows
+venv\Scripts\activate
+
+# Install dependencies
+pip install pandas numpy seaborn matplotlib scikit-learn statsmodels scipy
